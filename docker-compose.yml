@@ -15,7 +15,7 @@ services:
     depends_on:
       - db
   db:
-    image: mariadb:lts
+    image: ${DB_IMAGE}
     hostname: db
     container_name: firefly_iii_db
     restart: always
@@ -23,8 +23,7 @@ services:
     networks:
       - firefly_iii
     volumes:
-      - firefly_iii_db:/var/lib/mysql  # Use for MySQL
-      - firefly_iii_db:/var/lib/postgresql/data  # Use for PostgreSQL
+      - firefly_iii_db:${DB_PATH}  
 
   cron:
     #
