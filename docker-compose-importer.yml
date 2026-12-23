@@ -36,7 +36,7 @@ services:
     env_file: .db.env
 #
 # For PostgreSQL, use this instead:
-# - firefly_iii_db:/var/lib/mysql
+# - firefly_iii_db:/var/lib/postgresql/data
 #
     volumes:
       - firefly_iii_db:/var/lib/mysql
