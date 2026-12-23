@@ -23,6 +23,10 @@ services:
     depends_on:
       - db
   db:
+#
+# Want to use PostgreSQL? Use postgres:15.6
+# Don't forget to change the volume below!
+#
     image: mariadb:lts
     hostname: db
     container_name: firefly_iii_db
@@ -30,6 +34,10 @@ services:
       - firefly_iii
     restart: always
     env_file: .db.env
+#
+# For PostgreSQL, use this instead:
+# - firefly_iii_db:/var/lib/mysql
+#
     volumes:
       - firefly_iii_db:/var/lib/mysql
 
